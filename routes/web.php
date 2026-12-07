@@ -44,5 +44,11 @@ Route::get('/rooms/{room}', [MusicPageController::class, 'roomDetail'])
 Route::get('/library', [MusicPageController::class, 'library'])
     ->name('music.library');
 
+Route::get('/lyrics', [MusicPageController::class, 'lyrics'])
+    ->name('music.lyrics');
+
+Route::get('/api/lyrics/{youtubeId}', [MusicPageController::class, 'fetchLyrics'])
+    ->name('music.lyrics.fetch');
+
 Route::get('/music/stream/{youtubeId}', [MusicPageController::class, 'stream'])
     ->name('music.stream');

@@ -1,135 +1,135 @@
 @extends('layouts.music')
 
-@section('title', 'VibeMusic - Cari Lagu')
+@section('title', 'VIBE//MUSIC - SEARCH.EXE')
 
 @section('content')
-<div class="space-y-8 max-w-6xl mx-auto">
+<div class="space-y-6 font-mono">
 
-    <!-- SEARCH HEADER & INPUT -->
-    <div class="bg-gradient-to-r from-zinc-900 via-indigo-950/40 to-zinc-900 border border-zinc-800/80 p-8 rounded-3xl shadow-xl">
-        <div class="max-w-2xl">
-            <h1 class="text-3xl font-extrabold text-white mb-2 flex items-center gap-3">
-                <span>🔍</span> Cari Lagu & Musik
-            </h1>
-            <p class="text-zinc-400 text-sm mb-6">Temukan jutaan lagu dari YouTube Music, dengarkan langsung atau tambahkan ke Room secara realtime.</p>
-            
-            <form action="{{ route('music.search') }}" method="GET" class="flex gap-2">
-                <div class="relative flex-1">
-                    <input type="text" name="q" value="{{ $query }}" placeholder="Ketik judul lagu, penyanyi, atau kata kunci..." 
-                           class="w-full bg-zinc-950 border border-zinc-700/80 rounded-2xl pl-12 pr-4 py-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all shadow-inner">
-                    <svg class="w-5 h-5 text-zinc-400 absolute left-4 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
-                </div>
-                <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3.5 rounded-2xl text-sm transition shadow-lg shadow-indigo-600/30 flex items-center gap-2">
-                    <span>Cari</span>
-                </button>
-            </form>
+    {{-- SEARCH HEADER --}}
+    <div class="p-5" style="border:1px solid #1c4020;background:#030603;">
+        <div class="text-[9px] tracking-widest mb-3" style="color:#1c4020;">
+            [SEARCH] VIBE//MUSIC SEARCH ENGINE &mdash; QUERY MODE ACTIVE
+        </div>
+        <h1 class="text-lg font-bold tracking-widest mb-3 term-glow" style="color:#00ff41;">
+            &gt; CARI LAGU &amp; MUSIK_
+        </h1>
+        <p class="text-[10px] mb-4" style="color:#2a6e30;">
+            $ Temukan jutaan lagu dari YouTube Music, dengarkan langsung atau tambahkan ke Room secara realtime.
+        </p>
 
-            <!-- QUICK SUGGESTIONS -->
-            <div class="flex items-center gap-2 mt-4 flex-wrap">
-                <span class="text-xs text-zinc-400">Trending:</span>
-                @foreach(['YOASOBI', 'J-Pop Hits', 'Lofi Chill', 'K-Pop Top 50', 'Rock Classics'] as $tag)
-                <a href="{{ route('music.search', ['q' => $tag]) }}" 
-                   class="text-xs bg-zinc-800/60 hover:bg-indigo-600/20 hover:text-indigo-400 hover:border-indigo-500/30 border border-zinc-700/60 text-zinc-300 px-3 py-1 rounded-full transition">
-                    {{ $tag }}
-                </a>
-                @endforeach
+        <form action="{{ route('music.search') }}" method="GET" class="flex gap-2">
+            <div class="relative flex-1">
+                <input type="text" name="q" value="{{ $query }}" placeholder="KETIK JUDUL LAGU, PENYANYI, KATA KUNCI..."
+                       class="term-input text-[11px]" style="width:100%;">
             </div>
+            <button type="submit" class="term-btn px-5 text-[11px]" style="color:#000;background:#00ff41;border-color:#00ff41;box-shadow:0 0 12px rgba(0,255,65,0.4);">
+                SEARCH
+            </button>
+        </form>
+
+        {{-- TRENDING TAGS --}}
+        <div class="flex items-center gap-2 mt-3 flex-wrap">
+            <span class="text-[9px]" style="color:#1c4020;">TRENDING:</span>
+            @foreach(['YOASOBI', 'J-Pop Hits', 'Lofi Chill', 'K-Pop Top 50', 'Rock Classics'] as $tag)
+            <a href="{{ route('music.search', ['q' => $tag]) }}"
+               class="term-btn text-[9px]">{{ strtoupper($tag) }}</a>
+            @endforeach
         </div>
     </div>
 
-    <!-- ERROR ALERT IF ANY -->
+    {{-- ERROR ALERT --}}
     @if($error)
-    <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm flex items-center gap-3">
-        <span>⚠️</span>
+    <div class="p-3 text-[10px] font-mono flex items-center gap-2" style="border:1px solid #6b1212;background:#1a0000;color:#ff4444;">
+        <span>[ERR]</span>
         <span>{{ $error }}</span>
     </div>
     @endif
 
-    <!-- RESULTS SECTION -->
+    {{-- RESULTS --}}
     @if($query)
     <div>
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-xl font-bold text-white">Hasil Pencarian: <span class="text-indigo-400">"{{ $query }}"</span></h2>
-            <span class="text-xs text-zinc-400">{{ count($results) }} lagu ditemukan</span>
+        <div class="flex items-center justify-between mb-3">
+            <div class="text-[9px] tracking-widest" style="color:#1c4020;">
+                -- HASIL PENCARIAN: "{{ strtoupper($query) }}" --
+            </div>
+            <span class="text-[10px] font-mono" style="color:#2a6e30;">{{ count($results) }} lagu ditemukan</span>
         </div>
 
         @if(count($results) > 0)
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
             @foreach($results as $item)
             @php
                 $title = $item['title'] ?? 'Unknown Title';
-                
-                $artist = is_string($item['artist'] ?? null) 
-                    ? $item['artist'] 
+                $artist = is_string($item['artist'] ?? null)
+                    ? $item['artist']
                     : (isset($item['artists'][0]['name']) ? $item['artists'][0]['name'] : 'Unknown Artist');
-                
-                $album = is_string($item['album'] ?? null) 
-                    ? $item['album'] 
+                $album = is_string($item['album'] ?? null)
+                    ? $item['album']
                     : (isset($item['album']['name']) ? $item['album']['name'] : 'Single');
-                
                 $cover = is_string($item['thumbnail'] ?? null) && !empty($item['thumbnail'])
-                    ? $item['thumbnail'] 
+                    ? $item['thumbnail']
                     : (isset($item['thumbnails'][0]['url']) ? $item['thumbnails'][0]['url'] : 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150');
-                
                 $youtubeId = $item['youtube_id'] ?? ($item['videoId'] ?? '');
-                
                 $duration = is_numeric($item['duration'] ?? null)
                     ? gmdate('i:s', $item['duration'])
                     : ($item['duration'] ?? '3:30');
             @endphp
-            <div data-title="{{ $title }}" data-artist="{{ $artist }}" data-cover="{{ $cover }}" data-youtube-id="{{ $youtubeId }}" onclick="playSongFromBtn(this)"
-                 class="group bg-zinc-900/50 hover:bg-zinc-800/80 border border-zinc-800/80 p-3.5 rounded-2xl flex items-center gap-4 cursor-pointer transition-all duration-300 hover:border-indigo-500/40 shadow-md">
-                <img src="{{ $cover }}" alt="{{ $title }}" 
-                     onerror="this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150'"
-                     class="w-16 h-16 rounded-xl object-cover shadow-md flex-shrink-0 border border-zinc-800">
+            <div data-title="{{ $title }}" data-artist="{{ $artist }}" data-cover="{{ $cover }}" data-youtube-id="{{ $youtubeId }}"
+                 onclick="playSongFromBtn(this)"
+                 class="group term-box flex items-center gap-3 p-2.5 cursor-pointer transition-all duration-150"
+                 onmouseover="this.style.borderColor='#00b32c';this.style.background='#001a08';" onmouseout="this.style.borderColor='#1c4020';this.style.background='#040804';">
+                <img src="{{ $cover }}" alt="{{ $title }}" referrerpolicy="no-referrer"
+                     onerror="this.onerror=null;this.src='{{ $youtubeId ? 'https://i.ytimg.com/vi/' . $youtubeId . '/hqdefault.jpg' : 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150' }}'"
+                     class="w-14 h-14 object-cover flex-shrink-0 term-cover" style="border:1px solid #1c4020;">
                 <div class="flex-1 min-w-0">
-                    <h3 class="text-sm font-bold text-white truncate group-hover:text-indigo-400 transition">{{ $title }}</h3>
-                    <p class="text-xs text-zinc-400 truncate">{{ $artist }} • <span class="text-zinc-500">{{ $album }}</span></p>
-                    <span class="inline-block mt-1 text-[10px] font-mono text-zinc-500 bg-zinc-950 px-2 py-0.5 rounded border border-zinc-800">{{ $duration }}</span>
+                    <h3 class="text-[11px] font-bold truncate" style="color:#00ff41;">{{ $title }}</h3>
+                    <p class="text-[10px] truncate" style="color:#2a6e30;">{{ $artist }} &bull; <span style="color:#1c4020;">{{ $album }}</span></p>
+                    <span class="text-[9px] font-mono" style="color:#1c4020;">{{ $duration }}</span>
                 </div>
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <button data-title="{{ $title }}" data-artist="{{ $artist }}" data-cover="{{ $cover }}" data-youtube-id="{{ $youtubeId }}" onclick="event.stopPropagation(); playSongFromBtn(this)" 
-                            class="w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30 transition transform hover:scale-105"
-                            title="Putar Lagu Ini">
-                        <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button data-title="{{ $title }}" data-artist="{{ $artist }}" data-cover="{{ $cover }}" data-youtube-id="{{ $youtubeId }}"
+                            onclick="event.stopPropagation(); playSongFromBtn(this)"
+                            class="term-btn px-2 py-1" title="Putar Lagu">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                     </button>
-                    <a href="{{ route('music.rooms') }}" onclick="event.stopPropagation()" title="Tambah ke Room Queue" 
-                       class="w-10 h-10 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center border border-zinc-700/60 transition">
-                        🎧
-                    </a>
+                    <button type="button"
+                            onclick="event.stopPropagation(); window.openAddToPlaylistModalWithSong('{{ addslashes($title) }}', '{{ addslashes($artist) }}', '{{ $cover }}', '{{ $youtubeId }}', '{{ $duration }}')"
+                            class="term-btn text-[9px] px-1.5" title="Tambah ke Playlist">+PL</button>
+                    <a href="{{ route('music.rooms') }}" onclick="event.stopPropagation()" title="Ke Room"
+                       class="term-btn text-[9px] px-1.5">RM</a>
                 </div>
             </div>
-
             @endforeach
         </div>
 
         @else
-        <div class="text-center py-16 bg-zinc-900/20 border border-zinc-800/40 rounded-3xl">
-            <span class="text-4xl mb-2 block">🔍</span>
-            <p class="text-zinc-400 text-sm">Tidak ada lagu yang ditemukan untuk kata kunci ini.</p>
+        <div class="term-box p-8 text-center">
+            <div class="text-[10px] font-mono mb-2" style="color:#1c4020;">[404] NO_RESULTS_FOUND</div>
+            <p class="text-[11px] font-mono" style="color:#2a6e30;">Tidak ada lagu ditemukan untuk kata kunci ini.</p>
+            <p class="text-[10px] font-mono mt-1" style="color:#1c4020;">$ Coba kata kunci yang berbeda...</p>
         </div>
         @endif
     </div>
+
     @else
-    <!-- DEFAULT POPULAR DISCOVERY -->
+    {{-- DEFAULT DISCOVERY --}}
     <div>
-        <h2 class="text-lg font-bold text-white mb-4">Paling Sering Dicari Hari Ini</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="text-[9px] tracking-widest mb-3" style="color:#1c4020;">-- POPULAR_SEARCH.LOG --</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             @php
                 $discoveries = [
-                    ['title' => 'Yoasobi Full Album', 'query' => 'YOASOBI', 'icon' => '🌸'],
-                    ['title' => 'Lofi Beats to Study', 'query' => 'Lofi Beats', 'icon' => '☕'],
-                    ['title' => 'J-Pop Viral TikTok', 'query' => 'J-Pop Viral', 'icon' => '🔥'],
-                    ['title' => 'Anime Opening OST', 'query' => 'Anime OST', 'icon' => '⚡'],
+                    ['title' => 'YOASOBI Full Album', 'query' => 'YOASOBI', 'label' => '[J-POP]'],
+                    ['title' => 'Lofi Beats to Study', 'query' => 'Lofi Beats', 'label' => '[LOFI]'],
+                    ['title' => 'J-Pop Viral TikTok', 'query' => 'J-Pop Viral', 'label' => '[VIRAL]'],
+                    ['title' => 'Anime Opening OST', 'query' => 'Anime OST', 'label' => '[ANIME]'],
                 ];
             @endphp
             @foreach($discoveries as $disc)
-            <a href="{{ route('music.search', ['q' => $disc['query']]) }}" 
-               class="p-5 rounded-2xl bg-zinc-900/40 hover:bg-zinc-800/80 border border-zinc-800/60 transition group text-center flex flex-col items-center">
-                <span class="text-3xl mb-2 group-hover:scale-110 transition-transform">{{ $disc['icon'] }}</span>
-                <span class="text-sm font-bold text-white group-hover:text-indigo-400 transition">{{ $disc['title'] }}</span>
+            <a href="{{ route('music.search', ['q' => $disc['query']]) }}"
+               class="term-box p-4 text-center flex flex-col items-center gap-2 transition-all duration-150"
+               onmouseover="this.style.borderColor='#00b32c';this.style.background='#001a08';" onmouseout="this.style.borderColor='#1c4020';this.style.background='#040804';">
+                <span class="text-[10px] font-bold font-mono" style="color:#2a6e30;">{{ $disc['label'] }}</span>
+                <span class="text-[10px] font-bold font-mono" style="color:#00ff41;">{{ strtoupper($disc['title']) }}</span>
             </a>
             @endforeach
         </div>

@@ -83,7 +83,12 @@ class MusicPageController extends Controller
             }
         }
 
-        if ($request->wantsJson() && str_contains($request->header('Accept', ''), 'application/json')) {
+        // Return JSON for AJAX/API calls (SPA engine uses X-Requested-With + Accept: application/json)
+        $isAjaxJson = $request->wantsJson()
+            || ($request->header('X-Requested-With') === 'XMLHttpRequest'
+                && str_contains($request->header('Accept', ''), 'application/json'));
+
+        if ($isAjaxJson) {
             return response()->json([
                 'query' => $query,
                 'results' => $results,
@@ -174,6 +179,39 @@ class MusicPageController extends Controller
         $histories = History::with('song')->latest()->get();
 
         return view('music.library', compact('playlists', 'likedSongs', 'histories'));
+    }
+
+    public function lyrics(Request $request)
+    {
+        return view('music.lyrics', [
+            'youtubeId' => $request->query('v', ''),
+            'title' => $request->query('title', ''),
+            'artist' => $request->query('artist', ''),
+            'cover' => $request->query('cover', ''),
+        ]);
+    }
+
+    public function fetchLyrics(Request $request, string $youtubeId)
+    {
+        try {
+            $response = Http::timeout(15)->get('http://127.0.0.1:8001/lyrics/'.urlencode($youtubeId), [
+                'title' => $request->query('title', ''),
+                'artist' => $request->query('artist', ''),
+                'duration' => (int) $request->query('duration', 0),
+            ]);
+            if ($response->successful()) {
+                return response()->json($response->json());
+            }
+        } catch (\Throwable $e) {
+        }
+
+        return response()->json([
+            'youtube_id' => $youtubeId,
+            'available' => false,
+            'lyrics' => null,
+            'hasTimestamps' => false,
+            'source' => null,
+        ]);
     }
 
     public function stream(string $youtubeId)
