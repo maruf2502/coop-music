@@ -1,13 +1,14 @@
-# Masuk ke folder ytmusic-service
+1. Terminal 1 — Jalankan Laravel (php artisan)
 
-cd "d:\Percobaan Code\music\music\ytmusic-service"
+cd "d:\Percobaan Code\music\music"
+php artisan dev --inline
 
-# Aktifkan virtual environment & jalankan
+2. Terminal 2 — Aktifkan venv & Jalankan API YouTube Music
 
-.\venv\Scripts\activate
+cd ytmusic-service
+.\venv\Scripts\Activate.ps1
+python -m uvicorn app:app --host 127.0.0.1 --port 8001
 
-uvicorn app:app --host 127.0.0.1 --port 8001 --reload
+atau
 
-php artisan serve
-
-npm run dev
+.\ytmusic-service\venv\Scripts\python.exe -m uvicorn app:app --app-dir ytmusic-service --host 127.0.0.1 --port 8001
